@@ -1,0 +1,13 @@
+package dev.ramonbianco.jobtracker.dto.auth;
+
+public record AuthResponse(
+        String token,
+        String tokenType,
+        Long userId,
+        String name,
+        String email
+) {
+    public static AuthResponse of(String token, Long userId, String name, String email) {
+        return new AuthResponse(token, "Bearer", userId, name, email);
+    }
+}
